@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Enumeration Exam - Prof. Olivo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        
+        .blueprint-bg {
+            background-color: #0f172a;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .mono-font {
+            font-family: 'Roboto Mono', monospace;
+        }
+
+        .input-group {
+            transition: all 0.3s ease;
+        }
+
+        .correct-input {
+            border-color: #22c55e !important;
+            background-color: #f0fdf4 !important;
+            color: #15803d !important;
+        }
+
+        .incorrect-input {
+            border-color: #ef4444 !important;
+            background-color: #fef2f2 !important;
+        }
+
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-1px, 0, 0); }
+            20%, 80% { transform: translate3d(2px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+            40%, 60% { transform: translate3d(4px, 0, 0); }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header -->
+    <header class="blueprint-bg text-white p-6 shadow-xl sticky top-0 z-50 border-b-4 border-indigo-500">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center font-bold text-2xl shadow-lg border border-indigo-400">
+                    <i class="fas fa-list-ol"></i>
+                </div>
+                <div>
+                    <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Final Enumeration Exam</h1>
+                    <p class="text-indigo-200 text-sm mono-font">Earthquake Engineering | Prof. Olivo</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-xs uppercase tracking-wider opacity-60">Total Items</p>
+                    <p class="text-2xl font-bold mono-font text-indigo-400">30</p>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs uppercase tracking-wider opacity-60">Your Score</p>
+                    <p class="text-2xl font-bold mono-font text-green-400" id="live-score">0</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow p-4 md:p-8 max-w-5xl mx-auto w-full">
+        
+        <!-- Intro Card -->
+        <div id="intro-card" class="bg-white rounded-xl shadow-lg p-8 mb-8 border-l-4 border-indigo-500">
+            <h2 class="text-2xl font-bold mb-4 flex items-center gap-2">
+                <i class="fas fa-info-circle text-indigo-600"></i> Instructions
+            </h2>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+                "This exam covers the entire scope of our lectures: <b>Dynamics, SFRS, and Irregularities</b>. 
+                You will be presented with categories requiring multiple answers. 
+                <br><br>
+                <b>Rules:</b>
+                <ul class="list-disc list-inside ml-4 mt-2 space-y-1">
+                    <li>Type your answers in the boxes provided.</li>
+                    <li>The <b>order does not matter</b> within a category.</li>
+                    <li>Spelling counts, but capitalization does not.</li>
+                    <li>Press <b>ENTER</b> or click <b>Check</b> to validate a specific group.</li>
+                </ul>
+                <br>
+                Identify all 30 items correctly to pass."
+            </p>
+        </div>
+
+        <!-- Exam Container -->
+        <div id="exam-container" class="space-y-8">
+            <!-- Groups will be injected here via JS -->
+        </div>
+
+        <!-- Final Submit / Reset -->
+        <div class="mt-12 flex justify-center pb-12">
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-indigo-600 font-semibold hover:text-indigo-800 transition">
+                <i class="fas fa-arrow-up mr-2"></i> Back to Top
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Results Modal -->
+    <div id="results-modal" class="fixed inset-0 bg-black bg-opacity-75 z-[100] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden transform transition-all scale-95 opacity-0" id="results-content">
+            <div class="bg-indigo-900 p-6 text-white text-center">
+                <h3 class="text-3xl font-bold">Exam Result</h3>
+            </div>
+            <div class="p-8 text-center">
+                <div class="mb-6">
+                    <span id="final-percent-badge" class="px-4 py-2 rounded-full text-lg font-bold bg-gray-100 text-gray-800">
+                        --%
+                    </span>
+                </div>
+                <h4 class="text-5xl font-bold text-gray-800 mb-2" id="final-score-modal">0/30</h4>
+                <p class="text-gray-500 mb-8">Total Items Correct</p>
+                
+                <div class="bg-indigo-50 p-4 rounded-lg text-left mb-8 border-l-4 border-indigo-500">
+                    <p class="font-bold text-indigo-900 text-sm uppercase mb-1">Prof. Olivo's Feedback:</p>
+                    <p class="text-indigo-800 italic text-lg" id="final-feedback">"..."</p>
+                </div>
+
+                <div class="flex gap-4 justify-center">
+                    <button onclick="closeModal()" class="px-6 py-3 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-lg transition">
+                        Review Answers
+                    </button>
+                    <button onclick="location.reload()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg transition shadow-lg">
+                        Retake Exam
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Exam Data Structure ---
+        const examData = [
+            {
+                title: "Horizontal Structural Irregularities",
+                count: 5,
+                icon: "fa-arrows-alt-h",
+                color: "indigo",
+                answers: [
+                    ["Torsional", "Torsional Irregularity", "Type 1"],
+                    ["Re-entrant Corner", "Re-entrant Corner Irregularity", "Re-entrant", "Type 2"],
+                    ["Diaphragm Discontinuity", "Diaphragm Discontinuity Irregularity", "Diaphragm", "Type 3"],
+                    ["Out of Plane Offsets", "Out of Plane Offset", "Out of Plane", "Type 4"],
+                    ["Nonparallel Systems", "Nonparallel Systems Irregularity", "Nonparallel", "Type 5"]
+                ]
+            },
+            {
+                title: "Vertical Structural Irregularities",
+                count: 5,
+                icon: "fa-arrows-alt-v",
+                color: "emerald",
+                answers: [
+                    ["Stiffness", "Stiffness Irregularity", "Soft Story", "Soft Story Irregularity", "Type 1"],
+                    ["Weight", "Weight Irregularity", "Mass", "Mass Irregularity", "Type 2"],
+                    ["Vertical Geometric", "Vertical Geometric Irregularity", "Geometric", "Type 3"],
+                    ["In-Plane Discontinuity", "In-Plane Discontinuity Irregularity", "In-Plane Offset", "Type 4"],
+                    ["Weak Story", "Weak Story Irregularity", "Discontinuity in Capacity", "Type 5"]
+                ]
+            },
+            {
+                title: "Basic Seismic Force Resisting Systems",
+                count: 5,
+                icon: "fa-building",
+                color: "blue",
+                answers: [
+                    ["Bearing Wall", "Bearing Wall Systems", "Bearing Wall System"],
+                    ["Building Frame", "Building Frame Systems", "Building Frame System"],
+                    ["Moment Resisting Frame", "Moment Frame", "MRF", "Moment-Resisting Frame Systems"],
+                    ["Dual", "Dual Systems", "Dual System"],
+                    ["Cantilevered Column", "Cantilevered Column Building Systems", "Cantilevered Column System"]
+                ]
+            },
+            {
+                title: "Examples of Seismic Surface Waves",
+                count: 2,
+                icon: "fa-water",
+                color: "cyan",
+                answers: [
+                    ["Rayleigh", "Rayleigh Wave"],
+                    ["Love", "Love Wave"]
+                ]
+            },
+            {
+                title: "Fundamental Dynamic Properties of a Structure",
+                count: 4,
+                icon: "fa-stopwatch",
+                color: "amber",
+                answers: [
+                    ["Natural Period", "Tn"],
+                    ["Natural Frequency", "fn"],
+                    ["Fundamental Period", "T1"],
+                    ["Fundamental Frequency", "f1"]
+                ]
+            },
+            {
+                title: "ASCE 7-22 Classifications of Soft Story",
+                count: 2,
+                icon: "fa-layer-group",
+                color: "rose",
+                answers: [
+                    ["Regular", "Regular Soft Story", "Type 1a"],
+                    ["Extreme", "Extreme Soft Story", "Type 1b"]
+                ]
+            },
+            {
+                title: "ASCE 7-22 Classifications of Weak Story",
+                count: 2,
+                icon: "fa-house-damage",
+                color: "red",
+                answers: [
+                    ["Regular", "Regular Weak Story", "Type 5a"],
+                    ["Extreme", "Extreme Weak Story", "Type 5b"]
+                ]
+            },
+            {
+                title: "Types of Reinforced Concrete Moment Frames",
+                count: 3,
+                icon: "fa-cubes",
+                color: "violet",
+                answers: [
+                    ["Special", "Special Moment Frame", "SMRF"],
+                    ["Intermediate", "Intermediate Moment Frame", "IMRF"],
+                    ["Ordinary", "Ordinary Moment Frame", "OMRF"]
+                ]
+            },
+            {
+                title: "Approved Dynamic Analysis Procedures (Irregular Structures)",
+                count: 2,
+                icon: "fa-chart-line",
+                color: "slate",
+                answers: [
+                    ["Response Spectrum", "Response Spectrum Analysis", "RSA"],
+                    ["Time History", "Time History Analysis", "THA"]
+                ]
+            }
+        ];
+
+        let totalScore = 0;
+        const totalItems = 30;
+
+        // --- Init ---
+        function initExam() {
+            const container = document.getElementById('exam-container');
+            
+            examData.forEach((group, groupIndex) => {
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-xl shadow-md overflow-hidden border-t-4 border-${group.color}-500 hover:shadow-lg transition`;
+                
+                let inputsHTML = '';
+                for (let i = 0; i < group.count; i++) {
+                    inputsHTML += `
+                        <div class="relative">
+                            <span class="absolute left-4 top-3 text-gray-400 font-mono text-sm">${i + 1}.</span>
+                            <input type="text" 
+                                id="g${groupIndex}-i${i}" 
+                                class="w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:border-${group.color}-500 font-medium text-gray-700 placeholder-gray-300 transition input-field" 
+                                placeholder="Type Answer..."
+                                onkeydown="handleKey(event, ${groupIndex})"
+                                autocomplete="off">
+                            <i class="fas fa-check absolute right-4 top-4 text-green-500 opacity-0 transition-opacity" id="icon-g${groupIndex}-i${i}"></i>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div class="p-6 md:p-8">
+                        <div class="flex items-start justify-between mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-${group.color}-100 text-${group.color}-600 flex items-center justify-center">
+                                    <i class="fas ${group.icon}"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-bold text-gray-800">Enumerate the ${group.count} ${group.title}</h3>
+                                    <p class="text-sm text-gray-500" id="status-g${groupIndex}">0/${group.count} Correct</p>
+                                </div>
+                            </div>
+                            <button onclick="checkGroup(${groupIndex})" class="bg-${group.color}-50 bg-opacity-50 text-${group.color}-700 hover:bg-${group.color}-100 px-4 py-2 rounded-lg text-sm font-bold transition">
+                                Check Group
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-${group.count > 3 ? '2' : '1'} gap-4">
+                            ${inputsHTML}
+                        </div>
+                        <div class="mt-4 hidden" id="feedback-g${groupIndex}">
+                            <p class="text-sm font-bold text-${group.color}-600">Missed answers:</p>
+                            <p class="text-sm text-gray-600 italic" id="missed-g${groupIndex}"></p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function clean(str) {
+            return str.trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
+        }
+
+        function handleKey(e, groupIndex) {
+            if (e.key === 'Enter') {
+                checkGroup(groupIndex);
+            }
+        }
+
+        function checkGroup(groupIndex) {
+            const group = examData[groupIndex];
+            const inputs = [];
+            const inputElements = [];
+
+            // Gather inputs
+            for (let i = 0; i < group.count; i++) {
+                const el = document.getElementById(`g${groupIndex}-i${i}`);
+                inputElements.push(el);
+                inputs.push(clean(el.value));
+            }
+
+            // Copy valid answers array to track what has been found
+            let remainingAnswers = [...group.answers]; 
+            let groupScore = 0;
+            const correctIndices = new Set();
+
+            // Check each input against available answers
+            inputs.forEach((userVal, idx) => {
+                if (!userVal) return;
+                
+                // Find matching answer group
+                const matchIndex = remainingAnswers.findIndex(validVariations => 
+                    validVariations.some(v => clean(v) === userVal)
+                );
+
+                const el = inputElements[idx];
+                const icon = document.getElementById(`icon-g${groupIndex}-i${idx}`);
+
+                if (matchIndex !== -1) {
+                    // Correct
+                    el.classList.remove('incorrect-input');
+                    el.classList.add('correct-input');
+                    el.disabled = true; // Lock correct answer
+                    icon.classList.remove('opacity-0');
+                    
+                    correctIndices.add(idx);
+                    remainingAnswers.splice(matchIndex, 1); // Remove this answer from pool so duplicates aren't counted
+                    groupScore++;
+                } else {
+                    // Only mark incorrect if it's not already correct (disabled)
+                    if (!el.disabled) {
+                        el.classList.add('incorrect-input', 'shake');
+                        setTimeout(() => el.classList.remove('shake'), 500);
+                    }
+                }
+            });
+
+            // Update UI status
+            const statusEl = document.getElementById(`status-g${groupIndex}`);
+            // Count total correct in this group (including previously locked ones)
+            let totalCorrectInGroup = 0;
+            inputElements.forEach(el => {
+                if(el.disabled) totalCorrectInGroup++;
+            });
+            statusEl.textContent = `${totalCorrectInGroup}/${group.count} Correct`;
+
+            // Update Global Score
+            recalculateTotalScore();
+
+            // Show missing if all inputs are filled or attempted
+            const allFilled = inputs.every(i => i.length > 0);
+            if (remainingAnswers.length === 0) {
+                // All found
+                statusEl.innerHTML = `<span class="text-green-600 font-bold"><i class="fas fa-check-circle"></i> Complete</span>`;
+                document.getElementById(`feedback-g${groupIndex}`).classList.add('hidden');
+            } else if (allFilled) {
+                // Show hints for missed ones
+                const missedContainer = document.getElementById(`feedback-g${groupIndex}`);
+                const missedText = document.getElementById(`missed-g${groupIndex}`);
+                
+                // Get primary name of missing answers
+                const missingNames = remainingAnswers.map(a => a[0]).join(", ");
+                missedText.textContent = missingNames;
+                missedContainer.classList.remove('hidden');
+            }
+        }
+
+        function recalculateTotalScore() {
+            let score = 0;
+            examData.forEach((g, gIdx) => {
+                for(let i=0; i<g.count; i++) {
+                    const el = document.getElementById(`g${gIdx}-i${i}`);
+                    if (el && el.disabled) score++;
+                }
+            });
+            totalScore = score;
+            document.getElementById('live-score').textContent = totalScore;
+
+            if (totalScore === totalItems) {
+                showResultsModal();
+            }
+        }
+
+        function showResultsModal() {
+            const modal = document.getElementById('results-modal');
+            const content = document.getElementById('results-content');
+            const scoreDisplay = document.getElementById('final-score-modal');
+            const percentBadge = document.getElementById('final-percent-badge');
+            const feedback = document.getElementById('final-feedback');
+
+            modal.classList.remove('hidden');
+            // Small delay for animation
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            scoreDisplay.textContent = `${totalScore}/${totalItems}`;
+            const percent = Math.round((totalScore / totalItems) * 100);
+            percentBadge.textContent = `${percent}%`;
+
+            if (percent === 100) {
+                percentBadge.classList.add('bg-green-100', 'text-green-800');
+                feedback.textContent = "\"Perfect score! You are truly a master of Earthquake Engineering concepts. I am very proud.\"";
+            } else if (percent >= 75) {
+                percentBadge.classList.add('bg-blue-100', 'text-blue-800');
+                feedback.textContent = "\"Great job! You have a solid understanding of the structural systems and irregularities.\"";
+            } else {
+                percentBadge.classList.add('bg-red-100', 'text-red-800');
+                feedback.textContent = "\"You need to review the handouts. Memorizing these classifications is critical for code compliance.\"";
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('results-modal').classList.add('hidden');
+        }
+
+        // Run
+        initExam();
+
+    </script>
+</body>
+</html>
